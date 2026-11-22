@@ -34,6 +34,7 @@
 Todo esto se complementa con una estética estilo neón y usando display digital de 7 segmentos, perfiles de jugador y un sistema de clasificación global con filtros avanzados.
 
 ---
+<img width="1886" height="909" alt="image" src="https://github.com/user-attachments/assets/825840ac-95cc-4e1a-a80e-da5fe33c098b" />
 
 ## ✨ Características Principales
 
@@ -45,6 +46,9 @@ Todo esto se complementa con una estética estilo neón y usando display digital
 - **Display Digital Retro**: Cronómetro y contador de banderas estilo 7 segmentos (*DSEG7 Classic*).
 - **Mecánicas avanzadas**: Sistema de banderas (clic derecho), revelado adyacente rápido (*chording*), sistema de pistas y controles de zoom y pantalla completa.
 - **Estadísticas en Tiempo Real**: Clics izquierdos, clics derechos, tiempo preciso en milisegundos y cálculo de XP ganada.
+
+<img width="627" height="582" alt="Database" src="https://github.com/user-attachments/assets/34071fcb-8e80-416c-93ac-bb3ffce5c8a0" />
+
 
 ### 🛡️ Backend Robusto y Anti-Cheat
 - **Generación de Semillas (`SeedService`)**: Los tableros se construyen de manera determinística bajo demanda.
