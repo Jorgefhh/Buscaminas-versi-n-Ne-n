@@ -15,15 +15,16 @@ import lombok.Setter;
 @Getter
 @Setter
 public class Usuario {
-    //Arranco poniendo los atributos:
+    // Arranco poniendo los atributos:
     @Id
     @Column("idUsuarios")
     private Integer idUsuarios;
-    @Column ("nombreUsuarios")  //Exige a spring a consultar explicitamente con estos nombres los atributos de la bd en el repo
+    @Column("nombreUsuarios") // Exige a spring a consultar explicitamente con estos nombres los atributos de
+                              // la bd en el repo
     private String nombreUsuarios;
-    @Column ("correo")
+    @Column("correo")
     private String correo;
-    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY) //RECIBE EL JSON DE REQUEST PERO NO MANDA NADA EN RESPONSE
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY) // RECIBE EL JSON DE REQUEST PERO NO MANDA NADA EN RESPONSE
     private String password;
     @Column("foto")
     private String foto;
@@ -33,6 +34,7 @@ public class Usuario {
     private Integer experiencia;
     @Column("pais")
     private String pais;
-    
+    @Column("correo_verificado")
+    private Boolean correoVerificado = false;
 
 }

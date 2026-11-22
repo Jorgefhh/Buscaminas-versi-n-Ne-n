@@ -105,78 +105,115 @@ body {
 .account-preview {
     display: flex;
     align-items: center;
-    min-width: 190px;
-    height: 52px;
+    min-width: 215px;
+    height: 56px;
     margin-left: auto;
     overflow: hidden;
-    border-radius: 4px;
-    background: #2b2b2d;
+    border-radius: 8px;
+    background: #232326;
+    border: 1px solid #38383e;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.account-preview:hover {
+    border-color: #52525a;
 }
 
 .avatar {
     position: relative;
-    width: 52px;
-    height: 52px;
-    background: #ede3ff;
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    background: #e3d5ff;
+    border-radius: 7px 0 0 7px;
 }
 
 .avatar-head {
     position: absolute;
-    top: 10px;
+    top: 12px;
     left: 20px;
-    width: 15px;
-    height: 15px;
-    border: 2px solid #59408e;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #4a3473;
     border-radius: 50%;
 }
 
 .avatar-body {
     position: absolute;
-    right: 10px;
-    bottom: 7px;
-    left: 10px;
+    right: 11px;
+    bottom: 8px;
+    left: 11px;
     height: 17px;
-    border: 2px solid #59408e;
+    border: 2px solid #4a3473;
     border-bottom: 0;
-    border-radius: 18px 18px 0 0;
+    border-radius: 17px 17px 0 0;
 }
 
 .account-data {
-    padding: 5px 9px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6px 14px 6px 12px;
+    gap: 6px;
+    flex: 1;
+}
+
+.account-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
 }
 
 .account-data strong {
     display: block;
-    font-family: Inter, sans-serif;
-    font-size: 14px;
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.3px;
+    text-shadow: -1px 0 rgba(70, 190, 255, 0.75), 1px 0 rgba(255, 60, 110, 0.75);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 120px;
 }
 
-.xp-row {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    margin-top: 7px;
-    color: #c2c2c5;
-    font-size: 9px;
+.user-level {
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: #d8b4fe;
+    background: rgba(216, 180, 254, 0.12);
+    border: 1px solid rgba(216, 180, 254, 0.3);
+    border-radius: 4px;
+    padding: 1px 6px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
 }
 
 .xp-track {
-    width: 66px;
-    height: 5px;
-    border-radius: 4px;
-    background: #545457;
+    width: 100%;
+    min-width: 135px;
+    height: 15px;
+    border-radius: 5px;
+    background: #000000;
+    border: 1px solid #63636b;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.8);
+    overflow: hidden;
+    position: relative;
+    cursor: default;
 }
 
 .xp-track span {
     display: block;
-    width: 74%;
+    width: 0%;
     height: 100%;
-    border-radius: inherit;
-    background: #61d13d;
-}
-
-.xp-row small {
-    font-size: 9px;
+    border-radius: 3px;
+    background: #d8b4fe;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .settings-button {

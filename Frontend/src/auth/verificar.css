@@ -1,0 +1,207 @@
+/* ============================================
+   verificar.css
+   Estilos específicos para verificar.html
+============================================ */
+
+/* ---------- Botón volver ---------- */
+.btn-volver {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--color-borde);
+  color: var(--color-texto-tenue);
+  text-decoration: none;
+  margin-bottom: 20px;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.btn-volver:hover {
+  border-color: var(--color-acento);
+  color: var(--color-acento);
+}
+
+.btn-volver svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- Subtítulo con correo ---------- */
+.subtitulo {
+  font-size: 13px;
+  color: var(--color-texto-tenue);
+  text-align: center;
+  line-height: 1.6;
+  margin: 0 0 28px;
+}
+
+.correo-resaltado {
+  color: var(--color-texto);
+  font-weight: 600;
+}
+
+/* ---------- Wrapper del input de código ---------- */
+.codigo-wrapper {
+  position: relative;
+  margin-bottom: 6px;
+  transition: all 0.2s;
+}
+
+/* Label flotante sobre el input cuando tiene valor */
+.label-codigo {
+  display: block;
+  font-size: 11px;
+  color: var(--color-texto-tenue);
+  margin-bottom: 4px;
+  margin-left: 2px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+.codigo-wrapper input {
+  width: 100%;
+  padding: 12px 42px 12px 14px;
+  background-color: #101010;
+  border: 1.5px solid var(--color-borde);
+  border-radius: 8px;
+  color: var(--color-texto);
+  font-size: 20px;
+  letter-spacing: 6px;
+  font-family: var(--fuente-mono);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  margin-bottom: 0;
+  /* Sobrescribimos el margin-bottom del input global */
+}
+
+.codigo-wrapper input::placeholder {
+  letter-spacing: 4px;
+  font-size: 16px;
+  color: var(--color-texto-tenue);
+}
+
+.codigo-wrapper input:focus {
+  outline: none;
+  border-color: var(--color-acento);
+  box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.12);
+}
+
+/* ---------- Icono de error dentro del input ---------- */
+.icono-error-input {
+  position: absolute;
+  right: 12px;
+  bottom: 13px;
+  width: 20px;
+  height: 20px;
+  color: var(--color-acento);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+/* ---------- Estado de ERROR en el wrapper ---------- */
+.codigo-wrapper.con-error input {
+  border-color: var(--color-acento);
+  box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.15);
+  animation: shake 0.4s ease;
+}
+
+.codigo-wrapper.con-error .icono-error-input {
+  opacity: 1;
+}
+
+.codigo-wrapper.con-error .label-codigo {
+  color: var(--color-acento);
+}
+
+/* ---------- Estado de ÉXITO en el wrapper ---------- */
+.codigo-wrapper.con-exito input {
+  border-color: var(--color-exito);
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.12);
+}
+
+.codigo-wrapper.con-exito .label-codigo {
+  color: var(--color-exito);
+}
+
+/* ---------- Animación shake cuando hay error ---------- */
+@keyframes shake {
+  0%   { transform: translateX(0); }
+  20%  { transform: translateX(-6px); }
+  40%  { transform: translateX(6px); }
+  60%  { transform: translateX(-4px); }
+  80%  { transform: translateX(4px); }
+  100% { transform: translateX(0); }
+}
+
+/* ---------- Sección de reenvío ---------- */
+.seccion-reenvio {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-borde);
+  text-align: center;
+}
+
+.seccion-reenvio .texto-secundario {
+  margin: 4px 0;
+}
+
+/* Botón de reenviar estilo link (inline con el texto) */
+.btn-link {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  width: auto;
+  font-size: inherit;
+  font-weight: 600;
+  color: var(--color-acento);
+  cursor: pointer;
+  display: inline;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.btn-link:disabled {
+  color: var(--color-texto-tenue);
+  cursor: default;
+  font-weight: normal;
+  opacity: 1;
+}
+
+.btn-link:not(:disabled):hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+/* ---------- Botón principal deshabilitado ---------- */
+#btn-continuar:disabled {
+  background-color: var(--color-panel-claro);
+  color: var(--color-texto-tenue);
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+/* ---------- Spinner de carga dentro del botón ---------- */
+.btn-cargando {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}

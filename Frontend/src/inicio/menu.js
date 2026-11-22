@@ -17,17 +17,62 @@ const menuPanel = document.getElementById('menu-panel');
 const gameArea = document.getElementById('game-area');
 
 // ─── Sesión ───
-const hasSession = Boolean(localStorage.getItem('token'));
+const hasSession = Boolean(localStorage.getItem('token'));  //Quizás es algo inseguro esto o simple.
 guestLogin.hidden = hasSession;
 accountPreview.hidden = !hasSession;
+
+// ─── Sistema de Niveles y Progreso de XP ───
+// Progresión aritmética:
+// - Nivel 1 -> 2: requiere 500 XP (Total: 500 XP)
+// - Nivel 2 -> 3: requiere 1000 XP adicionales (Total: 1500 XP)
+// - Nivel 3 -> 4: requiere 1500 XP adicionales (Total: 3000 XP)
+// - Nivel 4 -> 5: requiere 2000 XP adicionales (Total: 5000 XP)
+// - Nivel N -> N+1: requiere (500 * N) XP adicionales
+function calcularProgresoNivel(xpTotal) {
+    const xp = Math.max(0, Number(xpTotal) || 0);
+    // Fórmula cuadrática inversa: nivel = floor( (1 + sqrt(1 + xp/62.5)) / 2 )
+    const nivel = Math.floor((1 + Math.sqrt(1 + (xp / 62.5))) / 2);
+    const xpInicioNivel = 250 * nivel * (nivel - 1);
+    const xpNecesariaNivel = 500 * nivel;
+    const xpActualEnNivel = xp - xpInicioNivel;
+    const porcentaje = Math.min(100, Math.max(0, (xpActualEnNivel / xpNecesariaNivel) * 100));
+
+    return {
+        nivel,
+        xpTotal: xp,
+        xpActualEnNivel,
+        xpNecesariaNivel,
+        xpFaltante: xpNecesariaNivel - xpActualEnNivel,
+        porcentaje: Number(porcentaje.toFixed(1))
+    };
+}
+
+function actualizarBarraProgreso(experiencia) {
+    const progreso = calcularProgresoNivel(experiencia);
+    const userLevelEl = document.getElementById('user-level');
+    const xpTrackEl = document.getElementById('xp-track');
+
+    if (userLevelEl) {
+        userLevelEl.textContent = `Nv. ${progreso.nivel}`;
+    }
+    if (xpProgress) {
+        xpProgress.style.width = `${progreso.porcentaje}%`;
+    }
+    if (xpTrackEl) {
+        xpTrackEl.title = `Nivel ${progreso.nivel} · ${progreso.xpActualEnNivel} / ${progreso.xpNecesariaNivel} XP (Total: ${progreso.xpTotal} XP · Faltan ${progreso.xpFaltante} XP para Nv. ${progreso.nivel + 1})`;
+    }
+    if (xpValue) {
+        xpValue.textContent = progreso.xpTotal;
+    }
+}
+window.actualizarBarraProgreso = actualizarBarraProgreso;
 
 if (hasSession) {
     const usuario = JSON.parse(localStorage.getItem('usuario') || '{}');
     const nombre = usuario.nombreUsuarios;
-    const experiencia = Number(usuario.experiencia ?? 0);
+    const experiencia = Number(usuario.exp ?? 0);
     if (nombre) usernameEl.textContent = nombre;
-    xpValue.textContent = experiencia;
-    xpProgress.style.width = `${Math.min(experiencia, 100)}%`;
+    actualizarBarraProgreso(experiencia);
 }
 
 // ─── Selección de dificultad en el menú de inicio ───

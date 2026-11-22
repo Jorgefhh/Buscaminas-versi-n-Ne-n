@@ -16,15 +16,20 @@
       <span>¿No tenés cuenta?</span>
       <strong>Iniciá sesión</strong>
     </a>
-    <div class="account-preview" id="account-preview" aria-label="Perfil de usuario">
+    <div class="account-preview" id="account-preview" aria-label="Perfil de usuario" title="Perfil y progreso del jugador">
       <div class="avatar" aria-hidden="true"><span class="avatar-head"></span><span class="avatar-body"></span></div>
-      <div class="account-data"><strong id="username">Jorginho</strong>
-        <div class="xp-row"><span>XP</span><span class="xp-track"><span id="xp-progress"></span></span><small
-            id="xp-value">120</small></div>
+      <div class="account-data">
+        <div class="account-header">
+          <strong id="username">Jorginho</strong>
+          <span class="user-level" id="user-level">Nv. 1</span>
+        </div>
+        <div class="xp-track" id="xp-track" title="Progreso de nivel">
+          <span id="xp-progress"></span>
+        </div>
       </div>
     </div>
     <button class="settings-button" type="button" aria-label="Configuración" title="Configuración"><span
-        aria-hidden="true">⚙</span></button>
+        aria-hidden="true">☰</span></button>
   </header>
   <nav class="main-nav" aria-label="Navegación principal">
     <a class="active" href="menu.html" aria-current="page">Partida</a>

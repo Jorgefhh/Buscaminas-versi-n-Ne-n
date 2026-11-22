@@ -9,4 +9,5 @@ public class LoginResponse {
     private String token;
     private String nombreUsuarios;
     private String correo;
+    private int exp;
 }

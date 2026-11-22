@@ -66,6 +66,19 @@ async function enviarStats(modoId = 1) {
     }
     if (juego.haTerminado()) {
         const datos = await enviarPartidaAlBackend(modoId);
+        if (datos && datos.exp) {
+            try {
+                const usuarioGuardado = JSON.parse(localStorage.getItem('usuario') || '{}');
+                usuarioGuardado.experiencia = (Number(usuarioGuardado.experiencia) || 0) + Number(datos.exp);
+                localStorage.setItem('usuario', JSON.stringify(usuarioGuardado));
+                if (typeof window.actualizarBarraProgreso === 'function') {
+                    window.actualizarBarraProgreso(usuarioGuardado.experiencia);
+                }
+            } catch (e) {
+                console.warn("No se pudo actualizar experiencia en localStorage:", e);
+            }
+        }
+
         if (datos && datos.esRecord === true) {
             console.log("¡Nuevo récord! Actualizando la clasificación...");
             // Reutilizamos renderClasif() de clasificacion.js

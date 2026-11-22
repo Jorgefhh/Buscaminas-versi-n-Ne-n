@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verificar correo</title>
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="auth.css" />
+  <link rel="stylesheet" href="verificar.css" />
+</head>
+
+<body>
+
+  <div class="franja-panel">
+    <div class="caja-panel"><span class="icono-bandera">⚑</span> VERIFICAR</div>
+    <div class="caja-panel caja-boton">CÓDIGO</div>
+    <div class="caja-panel" id="reloj">00:00</div>
+  </div>
+
+  <main class="contenedor">
+    <div class="tarjeta">
+
+      <a href="registrar.html" class="btn-volver" title="Volver al registro">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+          stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+      </a>
+
+      <h1>Verificar correo</h1>
+
+      <p class="subtitulo">
+        Ingresa el código de 6 dígitos que te enviamos a<br>
+        <strong id="correo-destino" class="correo-resaltado">tu correo</strong>
+      </p>
+
+      <form id="form-verificar" novalidate>
+
+        <!-- Input de código con wrapper para icono de error -->
+        <div class="codigo-wrapper" id="codigo-wrapper">
+          <label for="codigo" class="label-codigo" id="label-codigo">Código de verificación</label>
+          <input type="text" id="codigo" name="codigo" inputmode="numeric" maxlength="6" placeholder="000000"
+            autocomplete="one-time-code" required />
+          <svg class="icono-error-input" id="icono-error-codigo" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>
+        </div>
+
+        <p id="mensaje-error" class="mensaje-error"></p>
+        <p id="mensaje-exito" class="mensaje-exito"></p>
+
+        <button type="submit" id="btn-continuar" disabled>Continuar</button>
+      </form>
+
+      <div class="seccion-reenvio">
+        <p class="texto-secundario">¿No recibiste ningún correo?</p>
+        <p class="texto-secundario">
+          Revisá tu carpeta de spam o
+          <button type="button" id="btn-reenviar" class="btn-link" disabled>
+            <span id="texto-reenviar">Reenviar en <span id="cuenta-regresiva">1:30</span></span>
+          </button>
+        </p>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="../api.js"></script>
+  <script src="verificar.js"></script>
+</body>
+
+</html>

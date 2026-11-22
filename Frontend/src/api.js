@@ -103,6 +103,38 @@ async function postAutenticado(dificultad) {
   return respuesta.json().catch(() => ({}));
 }
 
+// ---------- VERIFICAR CÓDIGO ----------
+// { correo, codigo }  → devuelve LoginResponse (token, nombreUsuarios, correo, exp)
+async function verificarCodigo(datos) {
+  const respuesta = await fetch(`${API_BASE_URL}/api/verificar`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(datos),
+  });
+
+  if (!respuesta.ok) {
+    const textoError = await respuesta.text();
+    throw new Error(textoError || "Código inválido");
+  }
+
+  return respuesta.json();
+}
+
+// ---------- REENVIAR CÓDIGO ----------
+// { correo }  → no devuelve body significativo
+async function reenviarCodigo(datos) {
+  const respuesta = await fetch(`${API_BASE_URL}/api/reenviar`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(datos),
+  });
+
+  if (!respuesta.ok) {
+    const textoError = await respuesta.text();
+    throw new Error(textoError || "No se pudo reenviar el código");
+  }
+}
+
 // ---------- ACTUALIZAR PARTIDA ----------
 // Envía al backend las estadísticas de una partida ganada.
 async function patchAutenticado(datosPartida) {

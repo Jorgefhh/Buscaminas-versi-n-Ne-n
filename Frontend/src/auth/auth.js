@@ -117,12 +117,14 @@ if (formRegistro) {
         experiencia: 0,
       });
 
-      //Si la promesa de arriba no se cumple se lanza una excepcion
-      mensajeExito.textContent = "¡Cuenta creada! Te llevamos al login...";
+      // Si la promesa de arriba no se cumple se lanza una excepción.
+      // El backend ya envió el código al correo, ahora llevamos al usuario
+      // a que lo ingrese. Guardamos el correo para que verificar.js lo sepa.
+      sessionStorage.setItem("correoVerificacion", correo);
+      mensajeExito.textContent = "¡Cuenta creada! Revisá tu correo para verificarla...";
 
-      // Esperamos un toque para que el usuario alcance a leer el mensaje
       setTimeout(() => {
-        window.location.href = "login.html";
+        window.location.href = "verificar.html";
       }, 1200);
     } catch (error) {
       mensajeError.textContent = error.message;
