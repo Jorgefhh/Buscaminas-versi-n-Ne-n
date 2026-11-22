@@ -1,6 +1,7 @@
 # 💣 Minesweeper Neon
 
 > **Proyecto de plataforma competitiva del clásico Buscaminas**, construida sobre una arquitectura **Full-Stack desacoplada** con backend en **Spring Boot**, interfaz web modular en **Vanilla JavaScript/CSS**, verificación de partidas en servidor contra trampas (*server-side replay validation*) y tabla de clasificación global.
+<img width="1885" height="917" alt="image" src="https://github.com/user-attachments/assets/eb133c98-e24c-4049-856b-6a73bb5d49be" />
 
 ---
 
@@ -47,7 +48,6 @@ Todo esto se complementa con una estética estilo neón y usando display digital
 - **Mecánicas avanzadas**: Sistema de banderas (clic derecho), revelado adyacente rápido (*chording*), sistema de pistas y controles de zoom y pantalla completa.
 - **Estadísticas en Tiempo Real**: Clics izquierdos, clics derechos, tiempo preciso en milisegundos y cálculo de XP ganada.
 
-<img width="627" height="582" alt="Database" src="https://github.com/user-attachments/assets/34071fcb-8e80-416c-93ac-bb3ffce5c8a0" />
 
 
 ### 🛡️ Backend Robusto y Anti-Cheat
@@ -258,6 +258,10 @@ sequenceDiagram
 > **Nota**: Podés revisar y ajustar estos valores en [`backend/src/main/resources/application.properties`](backend/src/main/resources/application.properties).
 
 ---
+
+### Diseño de Base de Datos
+<img width="627" height="582" alt="Database" src="https://github.com/user-attachments/assets/34071fcb-8e80-416c-93ac-bb3ffce5c8a0" />
+
 
 ### 2. Ejecución del Backend
 
