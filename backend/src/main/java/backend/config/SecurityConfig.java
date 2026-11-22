@@ -43,7 +43,12 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         // Permite acceso (SIN LOGIN) a solamente esos endpoints
                         .requestMatchers("/usuarios/register", "/usuarios/login", "/api/clasificacion",
-                                "/api/correo/**", "/api/verificar", "/api/reenviar", "/error")
+                                "/api/correo/**", "/api/verificar", "/api/reenviar", "/error",
+                                // <-- swagger
+                                "/v3/api-docs/**",
+                                "/swagger-ui.html",
+                                "/swagger-ui/**",
+                                "/webjars/**"      )
                         .permitAll()
                         .anyRequest().authenticated()
                 // Defino que todos los endpoints de request restantes

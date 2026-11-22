@@ -76,6 +76,14 @@
 			<scope>test</scope>
 		</dependency>
 
+		<!-- Swagger / OpenAPI UI -->
+		<!-- ✅ Versión compatible con Spring Boot 4 -->
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+            <version>3.0.0</version>
+        </dependency>
+
 <!-- Dependencias para gestionar los mensajes de correo SMTP -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
